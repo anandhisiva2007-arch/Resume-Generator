@@ -1,0 +1,59 @@
+def get_input(prompt):
+    return input(prompt).strip()
+
+def get_list(prompt):
+    print(prompt)
+    items = []
+    while True:
+        item = input(" - ")
+        if item == "":
+            break
+        items.append(item)
+    return items
+
+def generate_resume():
+    print("===== RESUME GENERATOR (CLI) =====\n")
+
+    name = get_input("Enter your full name: ")
+    email = get_input("Enter your email: ")
+    phone = get_input("Enter your phone number: ")
+    address = get_input("Enter your address: ")
+
+    print("\nEnter Education Details:")
+    education = get_list("Enter each education detail (press ENTER to stop):")
+
+    print("\nEnter Skills:")
+    skills = get_list("Enter each skill (press ENTER to stop):")
+
+    print("\nEnter Experience:")
+    experience = get_list("Enter each experience (press ENTER to stop):")
+
+    print("\nEnter Projects:")
+    projects = get_list("Enter each project (press ENTER to stop):")
+
+    # Formatting Resume
+    print("\n\n===== GENERATED RESUME =====\n")
+    print(f"{name.upper()}")
+    print(f"Email: {email} | Phone: {phone}")
+    print(f"Address: {address}\n")
+
+    print("EDUCATION:")
+    for edu in education:
+        print(f" - {edu}")
+
+    print("\nSKILLS:")
+    for skill in skills:
+        print(f" - {skill}")
+
+    print("\nEXPERIENCE:")
+    for exp in experience:
+        print(f" - {exp}")
+
+    print("\nPROJECTS:")
+    for proj in projects:
+        print(f" - {proj}")
+
+    print("\n===== END OF RESUME =====")
+
+# Run the program
+generate_resume()
